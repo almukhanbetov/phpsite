@@ -1,0 +1,19 @@
+services:
+  web:
+    image: nginx:alpine
+    container_name: phpsite-web
+    ports:
+      - "8383:80"
+    volumes:
+      - ./:/usr/share/nginx/html
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - php
+    restart: always
+
+  php:
+    image: php:8.4-fpm
+    container_name: phpsite-php
+    volumes:
+      - ./:/usr/share/nginx/html
+    restart: always
